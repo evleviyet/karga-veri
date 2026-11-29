@@ -33,15 +33,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Halit Cevri Aslangil Mahallesi bir kısmı",
-      "district": "KALECİK",
-      "start": "2026-11-29T11:30:00.000",
-      "end": "2026-11-29T13:30:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Kıbrıs Mahallesi",
       "district": "MAMAK",
       "start": "2026-11-29T12:30:00.000",
