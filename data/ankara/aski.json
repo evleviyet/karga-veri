@@ -1,24 +1,5 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": [
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Dempa sanayi sitesi.",
-      "district": "YENİMAHALLE",
-      "start": "2026-11-28T16:05:00.000",
-      "end": "2026-11-29T20:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Kıbrıs Mahallesi",
-      "district": "MAMAK",
-      "start": "2026-11-29T12:30:00.000",
-      "end": "2026-11-29T17:00:00.000"
-    }
-  ]
+  "notices": []
 }
