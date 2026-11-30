@@ -24,6 +24,15 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "Çubuk İlçesi Esenboğa Mahallesi Yayla sokak ve bağlı sokaklar.",
+      "district": "ÇUBUK",
+      "start": "2026-11-30T09:30:00.000",
+      "end": "2026-11-30T17:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "Beyler Mahallesi bir kısmı, Yayalar Mahallesi bir kısmı.",
       "district": "ÇAMLIDERE",
       "start": "2026-11-30T10:10:00.000",
@@ -37,15 +46,6 @@
       "district": "ÇANKAYA",
       "start": "2026-11-30T10:20:00.000",
       "end": "2026-11-30T17:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Cumhuriyet Mahallesi 5602 ve 5603 sokak ve civarı.",
-      "district": "YENİMAHALLE",
-      "start": "2026-11-30T10:35:00.000",
-      "end": "2026-11-30T15:00:00.000"
     },
     {
       "kind": "water",
