@@ -33,6 +33,33 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "Mehmetakif Mah. Bir kısmı.",
+      "district": "POLATLI",
+      "start": "2026-11-30T10:00:00.000",
+      "end": "2026-11-30T15:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Çubuk İlçesi Atatürk Mahallesi Ağda sokak ve bağlı sokaklar.",
+      "district": "ÇUBUK",
+      "start": "2026-11-30T10:05:00.000",
+      "end": "2026-11-30T13:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Beyler Mahallesi bir kısmı, Yayalar Mahallesi bir kısmı.",
+      "district": "ÇAMLIDERE",
+      "start": "2026-11-30T10:10:00.000",
+      "end": "2026-11-30T14:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "Gökçek mahallesi",
       "district": "SİNCAN",
       "start": "2026-11-30T02:25:00.000",
