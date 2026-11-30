@@ -6,6 +6,15 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "4844 cadde ,4845 cadde ,4836 cadde ,4888 cadde ve civarları",
+      "district": "ÇANKAYA",
+      "start": "2026-11-30T21:00:00.000",
+      "end": "2026-11-30T23:55:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "2579 cadde ve civarı, Ihlamur caddesi ve civarı, Doğa sitesi",
       "district": "ÇANKAYA",
       "start": "2026-11-30T10:20:00.000",
