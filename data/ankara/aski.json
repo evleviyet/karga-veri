@@ -15,6 +15,24 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "Yükseltepe mah, sancaktepe mah, şehit kubilay mah",
+      "district": "KEÇİÖREN",
+      "start": "2026-11-30T09:30:00.000",
+      "end": "2026-11-30T13:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Çubuk İlçesi Esenboğa Mahallesi Yayla sokak ve bağlı sokaklar.",
+      "district": "ÇUBUK",
+      "start": "2026-11-30T09:30:00.000",
+      "end": "2026-11-30T13:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "Gökçek mahallesi",
       "district": "SİNCAN",
       "start": "2026-11-30T02:25:00.000",
