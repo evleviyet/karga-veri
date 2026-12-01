@@ -28,6 +28,24 @@
       "district": "YENİMAHALLE",
       "start": "2026-12-01T09:45:00.000",
       "end": "2026-12-01T15:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Çoğlu Mahallesi tamamı.",
+      "district": "SİNCAN",
+      "start": "2026-12-01T10:00:00.000",
+      "end": "2026-12-01T13:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Çubuk İlçesi Aşağı Çavundur Mahallesi Toki",
+      "district": "ÇUBUK",
+      "start": "2026-12-01T10:00:00.000",
+      "end": "2026-12-01T13:00:00.000"
     }
   ]
 }
