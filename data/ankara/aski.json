@@ -33,15 +33,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Yuva Mahallesi 3703 sokak ve civarı",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-01T15:30:00.000",
-      "end": "2026-12-01T18:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": ". Hacılar Mahalles",
       "district": "GÖLBAŞI",
       "start": "2026-12-01T17:30:00.000",
