@@ -24,19 +24,19 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Sapanlı mahallesi",
-      "district": "GÜDÜL",
-      "start": "2026-12-01T10:40:00.000",
-      "end": "2026-12-01T15:30:00.000"
+      "detail": "Macun mahallesi bir kısmı, Gimat toptancılar sitesi.",
+      "district": "YENİMAHALLE",
+      "start": "2026-12-01T13:05:00.000",
+      "end": "2026-12-01T19:00:00.000"
     },
     {
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Macun mahallesi bir kısmı, Gimat toptancılar sitesi.",
+      "detail": "İnönü 1782 sokak, 1712 sokak etkilenmektedir.",
       "district": "YENİMAHALLE",
-      "start": "2026-12-01T13:05:00.000",
-      "end": "2026-12-01T19:00:00.000"
+      "start": "2026-12-01T14:35:00.000",
+      "end": "2026-12-01T18:00:00.000"
     }
   ]
 }
