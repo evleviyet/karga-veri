@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-01T12:34:53.237877Z",
+  "generatedAt": "2026-12-01T13:04:51.430095Z",
   "sources": {
     "ankara-aski": {
       "status": "ok",
-      "count": 7
+      "count": 6
     },
     "ankara-abb": {
       "status": "ok",
