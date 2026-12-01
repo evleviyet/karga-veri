@@ -6,10 +6,19 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Bahçelievler ve Gazi Osman Paşa Mahallelerinin bir kısmın",
+      "detail": "Bahçelievler ve Gazi Osman Paşa Mahallelerinin bir kısmı",
       "district": "GÖLBAŞI",
       "start": "2026-12-01T09:15:00.000",
       "end": "2026-12-01T15:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Mehmetakif Mahallesi Bir kısmı",
+      "district": "POLATLI",
+      "start": "2026-12-01T09:30:00.000",
+      "end": "2026-12-01T17:00:00.000"
     }
   ]
 }
