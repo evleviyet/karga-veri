@@ -1,5 +1,15 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": []
+  "notices": [
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Bahçelievler ve Gazi Osman Paşa Mahallelerinin bir kısmın",
+      "district": "GÖLBAŞI",
+      "start": "2026-12-01T09:15:00.000",
+      "end": "2026-12-01T15:00:00.000"
+    }
+  ]
 }
