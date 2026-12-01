@@ -24,7 +24,7 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Turgut Özal mahallesi 2291 sokak Mesut evler sitesi",
+      "detail": "Çakırlar mahallesi 2291 sokak Mesut evler sitesi",
       "district": "YENİMAHALLE",
       "start": "2026-12-01T09:45:00.000",
       "end": "2026-12-01T15:00:00.000"
@@ -46,6 +46,15 @@
       "district": "ÇUBUK",
       "start": "2026-12-01T10:00:00.000",
       "end": "2026-12-01T13:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Şehit Osman Avcı Mahallesi Bir Kısmı Ve Şeker Mahallesi Bir Kısmı",
+      "district": "ETİMESGUT",
+      "start": "2026-12-01T10:30:00.000",
+      "end": "2026-12-01T18:00:00.000"
     }
   ]
 }
