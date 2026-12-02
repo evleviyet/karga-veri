@@ -15,15 +15,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Çubuk İlçesi Aşağı Çavundur Mahallesi Toki",
-      "district": "ÇUBUK",
-      "start": "2026-12-02T11:45:00.000",
-      "end": "2026-12-02T17:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Ostim Örnek Sanayi Sitesi",
       "district": "YENİMAHALLE",
       "start": "2026-12-02T11:55:00.000",
