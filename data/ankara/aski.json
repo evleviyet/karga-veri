@@ -6,19 +6,10 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Turgut özal mahallesi 1467/1 cd ve çevresi",
+      "detail": "Turgut özal mahallesi 1467/1 cd ve çevresi , Çakırlar Mahallesi Natura Batıkent sitesi , 1467 sokak ve civarı , 1949 sokak ve civarı",
       "district": "YENİMAHALLE",
       "start": "2026-12-02T11:30:00.000",
-      "end": "2026-12-02T19:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Yeşilöz Mahallesi Çaldıran Mahallesi",
-      "district": "KEÇİÖREN",
-      "start": "2026-12-02T15:00:00.000",
-      "end": "2026-12-02T18:00:00.000"
+      "end": "2026-12-02T23:00:00.000"
     },
     {
       "kind": "water",
