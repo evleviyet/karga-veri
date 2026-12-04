@@ -1,6 +1,6 @@
 // Karga anlık deprem bildirimi — Cloudflare Workers (ücretsiz plan, Cron Trigger).
 //
-// Dakikada bir AFAD'ın son depremlerine bakar. Yeni bir deprem varsa Firebase
+// Dakikada bir AFAD'ın son depremlerine bakar (AFAD yanıt vermezse EMSC'ye). Yeni bir deprem varsa Firebase
 // Cloud Messaging (FCM HTTP v1) ile ilgili illerin konusuna ("il-6") tek bir
 // veri mesajı gönderir; büyük depremde (M5+) tüm Türkiye'ye ("tr"). Mesajda
 // depremin kendisi vardır: uzaklığı ve kullanıcının hassasiyet ayarını telefon
@@ -24,6 +24,12 @@ export const LIMITS = {
 };
 
 export const AFAD = 'https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter';
+export const EMSC = 'https://www.seismicportal.eu/fdsnws/event/1/query';
+// Hissedilen depremde AFAD çöküyor (03.12 Tosya M5.5: 15:04–15:20 yanıt yok, bildirim 20 dk
+// gecikti): bu kadar beklenir, sonra EMSC okunur.
+const WAIT_MS = 8000;
+// AFAD ve EMSC aynı depremi farklı kimlikle, birkaç saniye ve km farkla verir: tek deprem say.
+const SAME_S = 90, SAME_KM = 60;
 export const MIN_MAG = 3.0; // en hassas ayarın en küçüğü (uygulama: quakeTierLevels)
 export const ALL_MAG = 5.0; // bu büyüklükten itibaren tüm Türkiye'ye gider
 const FRESH_MIN = 30; // bundan eski deprem anlık haber sayılmaz (geç eklenen kayıtlar)
@@ -63,6 +69,51 @@ export function conditions(topics) {
   return out;
 }
 
+/** EMSC (FDSN GeoJSON) -> AFAD kaydıyla aynı biçim. */
+export function parseEmsc(j) {
+  if (!Array.isArray(j?.features)) throw new Error('EMSC: liste gelmedi');
+  return j.features
+    .map(({ id, properties: p = {} }) => ({
+      id: `EMSC_${p.unid ?? id}`,
+      mag: Number(p.mag),
+      lat: Number(p.lat),
+      lon: Number(p.lon),
+      depth: String(p.depth ?? ''),
+      place: String(p.flynn_region ?? ''),
+      time: `${String(p.time ?? '').slice(0, 19)}Z`,
+    }))
+    .filter((q) => Number.isFinite(q.mag) && Number.isFinite(q.lat) && Number.isFinite(q.lon) && !Number.isNaN(Date.parse(q.time)));
+}
+
+/** Son depremler: önce AFAD; yanıt vermezse ya da hata verirse EMSC (Türkiye ve çevresi). */
+async function latest(start, end) {
+  const headers = { 'User-Agent': 'karga-quakepush' };
+  try {
+    const res = await fetch(`${AFAD}?start=${utc(start)}&end=${utc(end)}&minmag=${MIN_MAG}&orderby=timedesc&limit=100`,
+      { headers, signal: AbortSignal.timeout(WAIT_MS) });
+    if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+    return parseAfad(await res.json());
+  } catch (e) {
+    console.log(`AFAD okunamadı (${e.message}); EMSC deneniyor`);
+    const res = await fetch(`${EMSC}?format=json&minlat=34&maxlat=43&minlon=24&maxlon=46&minmag=${MIN_MAG}&start=${utc(start)}&limit=100`,
+      { headers, signal: AbortSignal.timeout(WAIT_MS) });
+    if (res.status !== 200) throw new Error(`AFAD ve EMSC okunamadı (EMSC HTTP ${res.status})`);
+    return parseEmsc(await res.json());
+  }
+}
+
+/** Görüldü kaydı: [görülme, depremin zamanı, enlem, boylam] (eski kayıtlar yalnız görülme sayısı). */
+const entry = (q, now) => [now.getTime(), Date.parse(q.time), q.lat, q.lon];
+const seenAt = (v) => (Array.isArray(v) ? v[0] : v);
+
+/** Başka kaynaktan (başka kimlikle) daha önce görülmüş aynı deprem mi? */
+export function sameAsSeen(q, seen) {
+  const t = Date.parse(q.time);
+  return Object.values(seen).some(
+    (v) => Array.isArray(v) && Math.abs(t - v[1]) <= SAME_S * 1e3 && km(q.lat, q.lon, v[2], v[3]) <= SAME_KM,
+  );
+}
+
 export function parseAfad(list) {
   if (!Array.isArray(list)) throw new Error('AFAD: liste gelmedi');
   return list
@@ -88,12 +139,7 @@ export default {
 
 export async function run(env, now) {
   const start = new Date(now.getTime() - 2 * 3600e3);
-  const res = await fetch(
-    `${AFAD}?start=${utc(start)}&end=${utc(new Date(now.getTime() + 3600e3))}&minmag=${MIN_MAG}&orderby=timedesc&limit=100`,
-    { headers: { 'User-Agent': 'karga-quakepush' } },
-  );
-  if (res.status !== 200) throw new Error(`AFAD HTTP ${res.status}`);
-  const quakes = parseAfad(await res.json());
+  const quakes = await latest(start, new Date(now.getTime() + 3600e3));
   // Anahtar girilmeden KV'ye dokunulmaz: yeni depremler "görüldü" sayılıp
   // kaybolmasın (AFAD yine okunur ki erişim günlükte görülsün).
   if (!env.FCM_SA) {
@@ -114,19 +160,19 @@ export async function run(env, now) {
   // İlk çalışma: o anki listeyi görüldü say, eski depremleri bildirme. Anahtar
   // FCM'nin kuru çalıştırmasıyla (validate_only: kimseye gitmez) denenir.
   if (!seen) {
-    await env.SEEN.put('seen', JSON.stringify(Object.fromEntries(quakes.map((q) => [q.id, now.getTime()]))));
+    await env.SEEN.put('seen', JSON.stringify(Object.fromEntries(quakes.map((q) => [q.id, entry(q, now)]))));
     const check = await send(env, { topic: 'tr', data: { type: 'check' } }, true);
     console.log(`İlk çalışma; FCM denemesi HTTP ${check}`);
     return { sent: 0, first: true, check };
   }
   const fresh = quakes.filter(
-    (q) => !(q.id in seen) && now.getTime() - Date.parse(q.time) <= FRESH_MIN * 60e3,
+    (q) => !(q.id in seen) && !sameAsSeen(q, seen) && now.getTime() - Date.parse(q.time) <= FRESH_MIN * 60e3,
   );
   // Yeni deprem yoksa KV'ye yazılmaz.
   if (fresh.length === 0) return { sent: 0 };
 
-  for (const q of quakes) seen[q.id] ??= now.getTime();
-  for (const [id, t] of Object.entries(seen)) if (now.getTime() - t > KEEP_H * 3600e3) delete seen[id];
+  for (const q of quakes) seen[q.id] ??= entry(q, now);
+  for (const [id, v] of Object.entries(seen)) if (now.getTime() - seenAt(v) > KEEP_H * 3600e3) delete seen[id];
   await env.SEEN.put('seen', JSON.stringify(seen));
 
   let sent = 0;
@@ -156,7 +202,7 @@ export async function run(env, now) {
 }
 
 /** FCM HTTP v1 gönderimi; [validateOnly] kimseye göndermeden yalnızca dener. */
-async function send(env, message, validateOnly = false) {
+export async function send(env, message, validateOnly = false) {
   const token = await accessToken(env);
   const sa = JSON.parse(env.FCM_SA);
   const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {

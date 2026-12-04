@@ -107,3 +107,55 @@ test('anahtar yokken KV\'ye dokunulmaz', async () => {
   assert.equal(r.noSecret, true);
   assert.equal(SEEN.writes, 0);
 });
+
+// 03.12 Tosya M5.5: AFAD depremden hemen sonra yanıt vermedi, bildirim 20 dk gecikti;
+// AFAD dönünce aynı deprem telefona EMSC'den ikinci kez geldi.
+const emsc = (unid, mag, lat, lon, time) => ({ id: unid, properties: { unid, mag, lat, lon, depth: 10, flynn_region: 'CENTRAL TURKEY', time } });
+
+function stubDown(emscList, afadList = null) {
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    calls.push({ url: u, init });
+    if (u.startsWith('https://servisnet.afad.gov.tr')) {
+      if (!afadList) throw new Error('Connection reset by peer');
+      return new Response(JSON.stringify(afadList), { status: 200 });
+    }
+    if (u.startsWith('https://www.seismicportal.eu')) return new Response(JSON.stringify({ features: emscList }), { status: 200 });
+    if (u === 'https://oauth2.googleapis.com/token') return new Response('{"access_token":"tok","expires_in":3600}', { status: 200 });
+    return new Response('{}', { status: 200 });
+  };
+  return calls;
+}
+
+test('AFAD çökünce EMSC\'den gönderilir', async () => {
+  const calls = stubDown([emsc('abc', 5.3, 40.88, 34.34, '2026-11-03T11:58:42.32Z')]);
+  const SEEN = kv({ 1: now.getTime() });
+  const r = await run({ SEEN, FCM_SA: SA }, now);
+  assert.equal(r.sent, 1);
+  const m = JSON.parse(calls.find((c) => c.url.includes('messages:send')).init.body).message;
+  assert.equal(m.topic, 'tr', 'M5+ tüm Türkiye');
+  assert.equal(m.data.id, 'EMSC_abc');
+  assert.equal(m.data.time, '2026-11-03T11:58:42Z');
+});
+
+test('AFAD dönünce aynı deprem (başka kimlik, yakın zaman/yer) tekrar gönderilmez', async () => {
+  stubDown([emsc('abc', 5.3, 40.88, 34.34, '2026-11-03T11:58:42Z')]);
+  const SEEN = kv({ 1: now.getTime() });
+  await run({ SEEN, FCM_SA: SA }, now);
+  const later = new Date(now.getTime() + 5 * 60e3);
+  const calls = stubDown([], [
+    afad('20261203', 5.5, 40.95, 34.2, '2026-11-03T11:58:40'), // aynı deprem, AFAD kimliği
+    afad('20261204', 3.6, 39.78, 30.52, '2026-11-03T12:03:00'), // başka deprem
+  ]);
+  const r = await run({ SEEN, FCM_SA: SA }, later);
+  const ids = calls.filter((c) => c.url.includes('messages:send')).map((c) => JSON.parse(c.init.body).message.data.id);
+  assert.ok(!ids.includes('20261203'));
+  assert.ok(ids.includes('20261204'));
+  assert.ok(r.sent >= 1);
+});
+
+test('AFAD ve EMSC ikisi de yoksa hata verir (sessizce "deprem yok" demez)', async () => {
+  globalThis.fetch = async () => { throw new Error('ağ yok'); };
+  await assert.rejects(run({ SEEN: kv({ 1: now.getTime() }), FCM_SA: SA }, now));
+});
