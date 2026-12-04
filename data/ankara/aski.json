@@ -10,15 +10,6 @@
       "district": "ETİMESGUT",
       "start": "2026-12-04T00:05:00.000",
       "end": "2026-12-04T12:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Yeni Batı Mahallesi",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-04T01:40:00.000",
-      "end": "2026-12-04T08:00:00.000"
     }
   ]
 }
