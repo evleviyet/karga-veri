@@ -15,28 +15,10 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Su Kesintisinden Etkilenen Yerler: Zübeyde Hanım Mahallesinin tamamı",
-      "district": "ALTINDAĞ",
-      "start": "2026-12-04T19:30:00.000",
-      "end": "2026-12-04T23:55:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "karşıyaka - kafkas mh ve civarı",
       "district": "KEÇİÖREN",
       "start": "2026-12-04T20:10:00.000",
       "end": "2026-12-05T03:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Pursaklar Mimar Sinan Mahallesi bir kısmı",
-      "district": "PURSAKLAR",
-      "start": "2026-12-04T20:00:00.000",
-      "end": "2026-12-04T23:55:00.000"
     },
     {
       "kind": "water",
