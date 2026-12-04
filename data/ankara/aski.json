@@ -24,15 +24,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Yeni Batı Mahallesi tamamı",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-04T10:10:00.000",
-      "end": "2026-12-04T17:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Yuvaköy mahallesi 3703 sokak ve civarı İvedik osb 1548 sokak, 1552 sokak civarı. İvedik osb basınç sorunu yaşayacaktır",
       "district": "YENİMAHALLE",
       "start": "2026-12-04T11:30:00.000",
