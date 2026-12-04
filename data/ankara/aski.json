@@ -6,15 +6,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Zübeyde Hanım Mahallesinin tamamı",
-      "district": "ALTINDAĞ",
-      "start": "2026-12-04T09:25:00.000",
-      "end": "2026-12-04T18:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Yuvaköy mahallesi 3703 sokak ve civarı İvedik osb 1548 sokak, 1552 sokak civarı. İvedik osb basınç sorunu yaşayacaktır",
       "district": "YENİMAHALLE",
       "start": "2026-12-04T11:30:00.000",
