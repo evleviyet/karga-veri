@@ -37,15 +37,6 @@
       "district": "YENİMAHALLE",
       "start": "2026-12-04T11:30:00.000",
       "end": "2026-12-04T18:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Hilal caddesi ve civarı , 3649 sokak ve civarı",
-      "district": "ÇANKAYA",
-      "start": "2026-12-04T12:30:00.000",
-      "end": "2026-12-04T17:00:00.000"
     }
   ]
 }
