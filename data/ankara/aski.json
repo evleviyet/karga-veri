@@ -24,6 +24,15 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "Kurtuluş Mahallesi Namık Kemal 2 Sokak Ve Civarı",
+      "district": "BEYPAZARI",
+      "start": "2026-12-05T10:00:00.000",
+      "end": "2026-12-05T15:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "Esenboğa Mahallesi Talatpaşa bulvarı bağlı sokaklar",
       "district": "ÇUBUK",
       "start": "2026-12-04T18:30:00.000",
@@ -33,7 +42,7 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Karacakaya mah.,yuva yolu 3703 sokak ve civarı İvedik OSB 1548 sokak, 1552-1341 CAD civarı 1495 CAD Anadolu bulvarı ivendik Mah. olan kısım İvedik OSB havalandırmaklar CAD civarı",
+      "detail": "Karacakaya mah.,yuva yolu 3703 sokak ve civarı İvedik OSB 1548 sokak, 1552-1341 CAD civarı 1495 CAD Anadolu bulvarı ivendik Mah. olan kısım İvedik OSB havalandırmaklar CAD civarı turgut özal mahalalesi bir kısmı",
       "district": "YENİMAHALLE",
       "start": "2026-12-04T20:25:00.000",
       "end": "2026-12-05T15:00:00.000"
