@@ -19,6 +19,15 @@
       "district": "YENİMAHALLE",
       "start": "2026-12-04T20:25:00.000",
       "end": "2026-12-05T08:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "2700 Cad,Ençağ Saklıkent sitesi,Mebuskent sitesi,Mebuskent vilları ve civarı...",
+      "district": "YENİMAHALLE",
+      "start": "2026-12-05T04:10:00.000",
+      "end": "2026-12-05T14:00:00.000"
     }
   ]
 }
