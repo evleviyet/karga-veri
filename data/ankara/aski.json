@@ -6,28 +6,10 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Zafer Mahallesi Zafer 1,2 Sokak Ve Civarı",
-      "district": "BEYPAZARI",
-      "start": "2026-12-05T09:45:00.000",
-      "end": "2026-12-05T15:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "1930 1935 1937 sokak ve çevresi",
       "district": "YENİMAHALLE",
       "start": "2026-12-05T09:40:00.000",
       "end": "2026-12-05T17:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Kurtuluş Mahallesi Namık Kemal 2 Sokak Ve Civarı",
-      "district": "BEYPAZARI",
-      "start": "2026-12-05T10:00:00.000",
-      "end": "2026-12-05T15:00:00.000"
     },
     {
       "kind": "water",
