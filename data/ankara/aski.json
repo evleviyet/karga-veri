@@ -42,15 +42,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Pursaklar Mimar Sinan Mahallesi nin bir kısmı",
-      "district": "PURSAKLAR",
-      "start": "2026-12-05T14:30:00.000",
-      "end": "2026-12-05T16:30:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Esenboğa Mahallesi Talatpaşa bulvarı bağlı sokaklar",
       "district": "ÇUBUK",
       "start": "2026-12-04T18:30:00.000",
