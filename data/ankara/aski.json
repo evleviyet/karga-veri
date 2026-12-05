@@ -15,6 +15,15 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "keçiören karşıyaka - kafkas mh ve civarı pursaklar mimar sinan mah bir kısmı",
+      "district": "KEÇİÖREN",
+      "start": "2026-12-04T20:10:00.000",
+      "end": "2026-12-05T08:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "yuva yolu 3703 sokak ve civarı İvedik OSB 1548 sokak, 1552-1341 CAD civarı 1495 CAD Anadolu bulvarı ivendik Mah. olan kısım İvedik OSB havalandırmaklar CAD civarı",
       "district": "YENİMAHALLE",
       "start": "2026-12-04T20:25:00.000",
