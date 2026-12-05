@@ -6,6 +6,15 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "1930 1935 1937 sokak ve çevresi",
+      "district": "YENİMAHALLE",
+      "start": "2026-12-05T09:40:00.000",
+      "end": "2026-12-05T21:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": ": Ahimesut Mahallesi Bir Kısmı",
       "district": "ETİMESGUT",
       "start": "2026-12-05T14:00:00.000",
