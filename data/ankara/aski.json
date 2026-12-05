@@ -42,6 +42,15 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": ": Ahimesut Mahallesi Bir Kısmı",
+      "district": "ETİMESGUT",
+      "start": "2026-12-05T14:00:00.000",
+      "end": "2026-12-05T19:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "Esenboğa Mahallesi Talatpaşa bulvarı bağlı sokaklar",
       "district": "ÇUBUK",
       "start": "2026-12-04T18:30:00.000",
@@ -55,15 +64,6 @@
       "district": "YENİMAHALLE",
       "start": "2026-12-04T20:25:00.000",
       "end": "2026-12-05T18:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "2700 Cad,Ençağ Saklıkent sitesi,Mebuskent sitesi,Mebuskent vilları ve civarı...",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-05T04:10:00.000",
-      "end": "2026-12-05T14:00:00.000"
     }
   ]
 }
