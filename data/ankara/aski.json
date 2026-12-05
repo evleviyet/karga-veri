@@ -15,15 +15,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Gökçek mahallesi Törekent Mahallesi",
-      "district": "SİNCAN",
-      "start": "2026-12-05T11:55:00.000",
-      "end": "2026-12-05T16:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": ": Ahimesut Mahallesi Bir Kısmı",
       "district": "ETİMESGUT",
       "start": "2026-12-05T14:00:00.000",
@@ -37,6 +28,15 @@
       "district": "AYAŞ",
       "start": "2026-12-05T14:15:00.000",
       "end": "2026-12-05T17:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Karşıyaka mahallesinin bir kısm",
+      "district": "GÖLBAŞI",
+      "start": "2026-12-05T15:35:00.000",
+      "end": "2026-12-05T20:00:00.000"
     },
     {
       "kind": "water",
