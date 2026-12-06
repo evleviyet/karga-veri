@@ -10,6 +10,15 @@
       "district": "BEYPAZARI",
       "start": "2026-12-06T17:20:00.000",
       "end": "2026-12-06T20:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "dimas iş yerleri önü 145 sokak ve civarı suları kesildi",
+      "district": "YENİMAHALLE",
+      "start": "2026-12-06T18:00:00.000",
+      "end": "2026-12-06T21:30:00.000"
     }
   ]
 }
