@@ -6,15 +6,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "dimas iş yerleri önü 145 sokak ve civarı suları kesildi",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-06T18:00:00.000",
-      "end": "2026-12-06T21:30:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Gümüşdere mahallesi",
       "district": "KEÇİÖREN",
       "start": "2026-12-06T19:50:00.000",
