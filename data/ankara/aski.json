@@ -10,6 +10,15 @@
       "district": "YENİMAHALLE",
       "start": "2026-12-06T14:10:00.000",
       "end": "2026-12-06T18:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "ZAFER MAHALLESİ VE CİVARI",
+      "district": "BEYPAZARI",
+      "start": "2026-12-06T17:20:00.000",
+      "end": "2026-12-06T20:00:00.000"
     }
   ]
 }
