@@ -10,6 +10,15 @@
       "district": "ÇUBUK",
       "start": "2026-12-07T11:00:00.000",
       "end": "2026-12-07T14:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Çakırlar mahallesi bir kısmı, Natura konutları",
+      "district": "YENİMAHALLE",
+      "start": "2026-12-07T11:15:00.000",
+      "end": "2026-12-07T16:00:00.000"
     }
   ]
 }
