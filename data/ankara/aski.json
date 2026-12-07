@@ -10,15 +10,6 @@
       "district": "KEÇİÖREN",
       "start": "2026-12-07T02:30:00.000",
       "end": "2026-12-07T10:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Kafkas mahallesi ve civarı",
-      "district": "KEÇİÖREN",
-      "start": "2026-12-07T02:30:00.000",
-      "end": "2026-12-07T10:00:00.000"
     }
   ]
 }
