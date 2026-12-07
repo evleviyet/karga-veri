@@ -28,15 +28,6 @@
       "district": "ÇANKAYA",
       "start": "2026-12-07T16:05:00.000",
       "end": "2026-12-07T22:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Su Kesintisinden Etkilenen Yerler: Zübeyde Hanım Aydınlıkevler Hacı Bayram Örnek Mahallelerinin bir kısmı",
-      "district": "ALTINDAĞ",
-      "start": "2026-12-07T17:30:00.000",
-      "end": "2026-12-07T23:00:00.000"
     }
   ]
 }
