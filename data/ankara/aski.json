@@ -6,15 +6,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Akyurt Kalaba mahallesi etkilenmektedir",
-      "district": "AKYURT",
-      "start": "2026-12-07T13:20:00.000",
-      "end": "2026-12-07T17:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Mehmet Akif Mahallesi bir kısmı, Çamlıca Mahallesi bir kısmı",
       "district": "POLATLI",
       "start": "2026-12-07T14:10:00.000",
@@ -42,15 +33,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Yıldırım Beyazıt Mahallesi Ziya Ülhak Caddesine Bağlı Sokaklar",
-      "district": "ÇUBUK",
-      "start": "2026-12-07T15:50:00.000",
-      "end": "2026-12-07T18:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Fatih Mahallesinin bir kısmı",
       "district": "PURSAKLAR",
       "start": "2026-12-07T16:00:00.000",
@@ -64,6 +46,15 @@
       "district": "ÇANKAYA",
       "start": "2026-12-07T16:05:00.000",
       "end": "2026-12-07T22:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Su Kesintisinden Etkilenen Yerler: Zübeyde Hanım Aydınlıkevler Hacı Bayram Örnek Mahallelerinin bir kısmı",
+      "district": "ALTINDAĞ",
+      "start": "2026-12-07T17:30:00.000",
+      "end": "2026-12-07T23:00:00.000"
     }
   ]
 }
