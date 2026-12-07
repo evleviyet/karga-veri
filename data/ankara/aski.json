@@ -19,6 +19,24 @@
       "district": "POLATLI",
       "start": "2026-12-07T14:10:00.000",
       "end": "2026-12-07T18:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Ayaş Akkaya Mahallesi.",
+      "district": "AYAŞ",
+      "start": "2026-12-08T08:00:00.000",
+      "end": "2026-12-08T15:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Ayaş Gökçebağ Mahallesi.",
+      "district": "AYAŞ",
+      "start": "2026-12-08T08:00:00.000",
+      "end": "2026-12-08T15:00:00.000"
     }
   ]
 }
