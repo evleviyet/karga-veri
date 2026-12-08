@@ -37,15 +37,6 @@
       "district": "AYAŞ",
       "start": "2026-12-08T09:00:00.000",
       "end": "2026-12-08T15:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Akyurt kalaba mahallesi etkilenmektedir",
-      "district": "AKYURT",
-      "start": "2026-12-08T09:05:00.000",
-      "end": "2026-12-08T14:00:00.000"
     }
   ]
 }
