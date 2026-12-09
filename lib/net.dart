@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
 
+import 'extra_ca.dart';
+
 const browserUa =
     'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36';
 
@@ -21,7 +23,9 @@ class Net {
 
   factory Net([http.Client? client, Duration timeout = const Duration(seconds: 30)]) {
     if (client != null) return Net._(client, null, timeout);
-    final io = HttpClient()
+    final ctx = SecurityContext(withTrustedRoots: true)
+      ..setTrustedCertificatesBytes(utf8.encode(extraIntermediatesPem));
+    final io = HttpClient(context: ctx)
       ..connectionTimeout = const Duration(seconds: 15)
       ..idleTimeout = const Duration(seconds: 15);
     return Net._(IOClient(io), io, timeout);
