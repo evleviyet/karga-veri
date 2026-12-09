@@ -6,6 +6,15 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
+      "detail": "Şehit Ali Mahallesi Bir Kısmı",
+      "district": "ETİMESGUT",
+      "start": "2026-12-09T10:30:00.000",
+      "end": "2026-12-09T17:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
       "detail": "Ayaş Başbereket Mahallesi.",
       "district": "AYAŞ",
       "start": "2026-12-09T08:00:00.000",
