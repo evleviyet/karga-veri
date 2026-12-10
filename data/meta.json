@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T06:19:52.362358Z",
+  "generatedAt": "2026-12-10T07:19:51.425740Z",
   "sources": {
     "ankara-aski": {
       "status": "ok",
@@ -11,8 +11,8 @@
       "count": 0
     },
     "ankara-valilik": {
-      "status": "ok",
-      "count": 0
+      "status": "degraded",
+      "error": "ClientException with SocketException: HTTP connection timed out after 0:00:15.000000, host: www.ankara.gov.tr, port: 443, uri=https://www.ankara.gov.tr/duyurular"
     }
   }
 }
