@@ -1,15 +1,5 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": [
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Turkuaz Mahallesi Toki Konutları, Şehit Ali Bir Kısmı",
-      "district": "ETİMESGUT",
-      "start": "2026-12-10T16:10:00.000",
-      "end": "2026-12-10T23:55:00.000"
-    }
-  ]
+  "notices": []
 }
