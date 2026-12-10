@@ -28,15 +28,6 @@
       "district": "ETİMESGUT",
       "start": "2026-12-10T16:10:00.000",
       "end": "2026-12-10T23:55:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "–Saray Fatih Mahallesi nin bir kısmı",
-      "district": "PURSAKLAR",
-      "start": "2026-12-10T16:30:00.000",
-      "end": "2026-12-10T18:00:00.000"
     }
   ]
 }
