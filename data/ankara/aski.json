@@ -6,15 +6,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Akşemsettin Caddesi ve Etlik Şehir Hastanesi.",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-10T13:55:00.000",
-      "end": "2026-12-10T18:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Akyurt Kalaba Mahallesi",
       "district": "AKYURT",
       "start": "2026-12-10T15:40:00.000",
@@ -28,6 +19,15 @@
       "district": "PURSAKLAR",
       "start": "2026-12-10T16:00:00.000",
       "end": "2026-12-10T18:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Turkuaz Mahallesi Toki Konutları, Şehit Ali Bir Kısmı",
+      "district": "ETİMESGUT",
+      "start": "2026-12-10T16:10:00.000",
+      "end": "2026-12-10T23:55:00.000"
     }
   ]
 }
