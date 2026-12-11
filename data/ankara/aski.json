@@ -1,5 +1,15 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": []
+  "notices": [
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Beypazarı İlçesi Kurtuluş mahallesi ılıman Kümeevler Sokak Ve CİVARI",
+      "district": "BEYPAZARI",
+      "start": "2026-12-11T10:00:00.000",
+      "end": "2026-12-11T11:15:00.000"
+    }
+  ]
 }
