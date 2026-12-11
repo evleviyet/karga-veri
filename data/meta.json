@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-11T09:04:49.234248Z",
+  "generatedAt": "2026-12-11T09:44:10.321979Z",
   "sources": {
     "ankara-aski": {
       "status": "ok",
@@ -12,7 +12,7 @@
     },
     "ankara-valilik": {
       "status": "ok",
-      "count": 1
+      "count": 2
     }
   }
 }
