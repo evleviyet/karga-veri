@@ -79,6 +79,11 @@ void main() {
         'Orman Yangını Hakkında Basın Açıklaması',
         'Kuduz Karantinası İlan Edildi',
         'Yol Trafiğe Kapatılacaktır',
+        // Gerçek okul tatili başlıkları (Ankara 11.12.2026, Bursa, Bingöl, Elazığ, Bilecik)
+        'Kar Yağışı Nedeniyle Eğitime 1 Gün Ara Verilmesine İlişkin Basın Açıklaması',
+        'Eğitim ve Öğretime Bir (1) Gün Ara Verilmesi Hakkında Basın Duyurusu',
+        'Valilik Basın Duyurusu - Kar Tatili',
+        'BİLECİK MERKEZDE EĞİTİME ARA VERİLDİ',
       ]) {
         expect(isKaraHaber(t), isTrue, reason: t);
       }

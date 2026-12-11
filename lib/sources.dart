@@ -67,8 +67,15 @@ List<Source> allSources(Registry reg) => [
         Source('valilik-${il.key}', '${il.ad} Valiliği', NoticeKind.general,
             [il.plaka], (c) async {
           final html = await c.net.get('${il.valilikUrl}/duyurular');
-          return valilikKaraHaber(
-              parseValilik(html, now: c.now), c.now, il.ad, il.plaka);
+          final items = parseValilik(html, now: c.now);
+          // Okul tatili gibi kararlar "Basın Açıklamaları"nda çıkabiliyor (Ankara 11.12.2026);
+          // ana sayfa ikisini de listeler. Okunamazsa yalnız Duyurular yeter.
+          try {
+            final seen = {for (final a in items) a.url};
+            items.addAll(parseValilik(await c.net.get('${il.valilikUrl}/'), now: c.now)
+                .where((a) => seen.add(a.url)));
+          } catch (_) {}
+          return valilikKaraHaber(items, c.now, il.ad, il.plaka);
         }),
 
       // --- Su ---

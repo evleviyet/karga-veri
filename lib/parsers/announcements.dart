@@ -104,7 +104,8 @@ bool isKaraHaber(String title) {
     'kalkinma ajansi', 'nufus mudurlugu', 'proje teklif', 'hibe', 'egitim programi',
   ];
   if (noise.any(t.contains)) return false;
-  if (_isSchoolBreak(t) || t.contains('egitime ara') || t.contains('ogretime ara')) {
+  // "Eğitime 1 Gün Ara Verilmesine…", "Okullar Tatil Edildi", "Kar Tatili Duyurusu"
+  if (_isSchoolBreak(t) || RegExp(r'(okul|egitim|ogretim|ders)[^.]{0,40}(tatil|ara ver)|kar tatil').hasMatch(t)) {
     return true;
   }
   const strong = [
