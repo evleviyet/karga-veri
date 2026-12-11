@@ -1,5 +1,15 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": []
+  "notices": [
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Başağaç Mahallesi Maraşal Fevzi Çakmak Sokak Ve Civarı",
+      "district": "BEYPAZARI",
+      "start": "2026-12-11T16:40:00.000",
+      "end": "2026-12-11T18:00:00.000"
+    }
+  ]
 }
