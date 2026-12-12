@@ -1,15 +1,5 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": [
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Fatih Mahallesi bir kısmı",
-      "district": "PURSAKLAR",
-      "start": "2026-12-12T23:05:00.000",
-      "end": "2026-12-13T02:00:00.000"
-    }
-  ]
+  "notices": []
 }
