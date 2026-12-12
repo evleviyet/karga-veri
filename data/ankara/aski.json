@@ -28,6 +28,15 @@
       "district": "ÇUBUK",
       "start": "2026-12-12T11:35:00.000",
       "end": "2026-12-12T13:55:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Beypazarı İlçesi Ayvaşık mahallesi Boztepe Villa Evleri Sokak Ve CİVARI",
+      "district": "BEYPAZARI",
+      "start": "2026-12-12T11:40:00.000",
+      "end": "2026-12-12T15:00:00.000"
     }
   ]
 }
