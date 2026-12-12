@@ -19,6 +19,15 @@
       "district": "GÖLBAŞI",
       "start": "2026-12-12T11:30:00.000",
       "end": "2026-12-12T16:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Yıldırım Beyazıt Mah. Alaca 1 Sokak Ve Bağlı Sokaklar",
+      "district": "ÇUBUK",
+      "start": "2026-12-12T11:35:00.000",
+      "end": "2026-12-12T13:55:00.000"
     }
   ]
 }
