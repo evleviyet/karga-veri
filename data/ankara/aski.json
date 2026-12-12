@@ -1,15 +1,5 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": [
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Susuz mahallesi ve civarı",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-12T16:10:00.000",
-      "end": "2026-12-12T22:00:00.000"
-    }
-  ]
+  "notices": []
 }
