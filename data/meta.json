@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T22:04:54.311712Z",
+  "generatedAt": "2026-12-12T22:49:49.955258Z",
   "sources": {
     "ankara-aski": {
-      "status": "degraded",
-      "error": "ClientException with SocketException: HTTP connection timed out after 0:00:15.000000, host: www.aski.gov.tr, port: 443, uri=https://www.aski.gov.tr/tr/Kesinti.aspx"
+      "status": "ok",
+      "count": 1
     },
     "ankara-abb": {
       "status": "ok",
