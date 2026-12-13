@@ -121,7 +121,13 @@ List<Source> allSources(Registry reg) => [
       Source('uedas', 'UEDAŞ', NoticeKind.power, [16, 10, 17, 77], kurum: 'uedas',
           (c) async {
         const page = 'https://www.uedas.com.tr/tr/kesintiler';
-        final ids = uedasDistrictIds(await c.net.get(page));
+        List<int> ids;
+        try {
+          ids = uedasDistrictIds(await c.net.get(page));
+        } catch (_) {
+          if (!epiasConfigured) rethrow;
+          ids = const [];
+        }
         // İlçe başına küçük bir istek (~20 KB); tek tük hata tüm kaynağı düşürmesin.
         final xmls = await pooled([
           for (final id in ids)
@@ -136,7 +142,9 @@ List<Source> allSources(Registry reg) => [
             }
         ], 4);
         final ok = xmls.whereType<String>().toList();
-        if (ok.length < ids.length * 0.8) {
+        if (ids.isEmpty || ok.length < ids.length * 0.8) {
+          // Site yurt dışından sık düşüyor: EPİAŞ'ta Uludağ'ın planlı kesintileri var, yedek o.
+          if (epiasConfigured) return epiasNotices(await epiasPlanned(c, c.now), 'uedas', c.reg, c.now);
           throw Exception('UEDAŞ: ${ids.length - ok.length}/${ids.length} ilçe okunamadı');
         }
         return uedasNotices(ok, reg: c.reg, now: c.now);
