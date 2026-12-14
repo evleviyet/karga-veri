@@ -8,8 +8,8 @@
       "title": "Su kesintisi",
       "detail": "Tandoğan Mahallesi'nin bir bölümü, Atatürk Mahallesi'nin bir bölümü, Malazgirt Mahallesi'nin bir bölümü ve Pınarbaşı Mahallesi'nin bir bölümü.",
       "district": "SİNCAN",
-      "start": "2026-12-14T00:50:00.000",
-      "end": "2026-12-14T13:00:00.000"
+      "start": "2026-12-14T10:35:00.000",
+      "end": "2026-12-14T15:00:00.000"
     },
     {
       "kind": "water",
@@ -18,7 +18,16 @@
       "detail": "Akyurt kızık mahallesi ve atatürk mahallesi bir kısmı etkilenmektedir",
       "district": "AKYURT",
       "start": "2026-12-14T10:30:00.000",
-      "end": "2026-12-14T17:00:00.000"
+      "end": "2026-12-14T15:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Yuvaköy Katre konutları, maviler sitesi ve civarı.",
+      "district": "YENİMAHALLE",
+      "start": "2026-12-14T10:45:00.000",
+      "end": "2026-12-14T15:00:00.000"
     }
   ]
 }
