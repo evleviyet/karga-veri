@@ -6,15 +6,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Karşıyaka Mahallesi Geneli",
-      "district": "KIZILCAHAMAM",
-      "start": "2026-12-14T11:00:00.000",
-      "end": "2026-12-14T17:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Hacılar Mahallesinin bir kısmı",
       "district": "GÖLBAŞI",
       "start": "2026-12-14T13:55:00.000",
