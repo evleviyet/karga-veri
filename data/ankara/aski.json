@@ -1,5 +1,24 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": []
+  "notices": [
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Barbaros Mahallesi Beyyeri Caddesine Bağlı sokaklar",
+      "district": "ÇUBUK",
+      "start": "2026-12-14T16:00:00.000",
+      "end": "2026-12-14T19:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "İnönü mahallesi Rajiv Gandi Caddesi alt kodları etkilenmektedir.",
+      "district": "YENİMAHALLE",
+      "start": "2026-12-14T16:15:00.000",
+      "end": "2026-12-14T18:00:00.000"
+    }
+  ]
 }
