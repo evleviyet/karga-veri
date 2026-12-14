@@ -10,6 +10,15 @@
       "district": "SİNCAN",
       "start": "2026-12-14T00:50:00.000",
       "end": "2026-12-14T13:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Akyurt kızık mahallesi ve atatürk mahallesi bir kısmı etkilenmektedir",
+      "district": "AKYURT",
+      "start": "2026-12-14T10:30:00.000",
+      "end": "2026-12-14T17:00:00.000"
     }
   ]
 }
