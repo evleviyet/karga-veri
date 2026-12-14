@@ -6,37 +6,10 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Akyurt Kızık Mahallesi ve Atatürk Mahallesi bir kısmı",
-      "district": "AKYURT",
-      "start": "2026-12-14T10:30:00.000",
-      "end": "2026-12-14T15:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Yuvaköy Katre konutları, maviler sitesi ve civarı.",
-      "district": "YENİMAHALLE",
-      "start": "2026-12-14T10:45:00.000",
-      "end": "2026-12-14T15:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Karşıyaka Mahallesi Geneli",
       "district": "KIZILCAHAMAM",
       "start": "2026-12-14T11:00:00.000",
       "end": "2026-12-14T17:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
-      "detail": "Yavuz Selim Mahallesi Sebat Sokak ve Bağlı Sokaklar",
-      "district": "ÇUBUK",
-      "start": "2026-12-14T12:25:00.000",
-      "end": "2026-12-14T15:00:00.000"
     },
     {
       "kind": "water",
