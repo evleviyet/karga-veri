@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-14T06:04:49.056922Z",
+  "generatedAt": "2026-12-14T06:34:53.449921Z",
   "sources": {
     "ankara-aski": {
       "status": "ok",
       "count": 1
     },
     "ankara-abb": {
-      "status": "degraded",
-      "error": "Exception: HTTP 523"
+      "status": "ok",
+      "count": 0
     },
     "ankara-valilik": {
       "status": "ok",
