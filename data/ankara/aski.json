@@ -6,15 +6,6 @@
       "kind": "water",
       "source": "ASKİ",
       "title": "Su kesintisi",
-      "detail": "Tandoğan Mahallesi'nin bir bölümü, Atatürk Mahallesi'nin bir bölümü, Malazgirt Mahallesi'nin bir bölümü ve Pınarbaşı Mahallesi'nin bir bölümü.",
-      "district": "SİNCAN",
-      "start": "2026-12-14T10:35:00.000",
-      "end": "2026-12-14T15:00:00.000"
-    },
-    {
-      "kind": "water",
-      "source": "ASKİ",
-      "title": "Su kesintisi",
       "detail": "Akyurt Kızık Mahallesi ve Atatürk Mahallesi bir kısmı",
       "district": "AKYURT",
       "start": "2026-12-14T10:30:00.000",
