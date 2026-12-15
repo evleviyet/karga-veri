@@ -1,5 +1,24 @@
 {
   "schema": 1,
   "source": "ankara-aski",
-  "notices": []
+  "notices": [
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Akyurt Kızık Mahallesi ve Atatürk Mahallesinin bir kısmı",
+      "district": "AKYURT",
+      "start": "2026-12-15T11:00:00.000",
+      "end": "2026-12-15T16:00:00.000"
+    },
+    {
+      "kind": "water",
+      "source": "ASKİ",
+      "title": "Su kesintisi",
+      "detail": "Akyurt Kalaba Mahallesi",
+      "district": "AKYURT",
+      "start": "2026-12-15T11:30:00.000",
+      "end": "2026-12-15T16:00:00.000"
+    }
+  ]
 }
