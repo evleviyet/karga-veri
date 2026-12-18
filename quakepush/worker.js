@@ -171,17 +171,16 @@ export async function run(env, now) {
   // Yeni deprem yoksa KV'ye yazılmaz.
   if (fresh.length === 0) return { sent: 0 };
 
-  for (const q of quakes) seen[q.id] ??= entry(q, now);
-  for (const [id, v] of Object.entries(seen)) if (now.getTime() - seenAt(v) > KEEP_H * 3600e3) delete seen[id];
-  await env.SEEN.put('seen', JSON.stringify(seen));
-
+  // Önce gönder, sonra "görüldü" yaz: FCM/ağ hatasında deprem sonraki turda yeniden
+  // denenir (uygulama aynı kimliği iki kez göstermez).
   let sent = 0;
+  const failed = new Set();
   for (const q of fresh.sort((a, b) => b.mag - a.mag)) {
     const topics = topicsFor(q);
     const targets = topics.length === 1 ? [{ topic: topics[0] }] : conditions(topics).map((c) => ({ condition: c }));
     for (const t of targets) {
       if (sent >= LIMITS.maxSends) break;
-      await send(env, {
+      const msg = {
         ...t,
         data: {
           type: 'quake',
@@ -194,10 +193,24 @@ export async function run(env, now) {
           time: q.time,
         },
         android: { priority: 'HIGH', ttl: `${FRESH_MIN * 60}s` },
-      });
+      };
+      let status = 0;
+      for (let attempt = 0; attempt < 2 && status !== 200; attempt++) {
+        try {
+          status = await send(env, msg);
+        } catch (e) {
+          console.error(`FCM gönderilemedi: ${e}`);
+        }
+        if (status !== 0 && status !== 429 && status < 500) break; // 4xx tekrar denenmez
+      }
+      if (status !== 200) failed.add(q.id);
       sent++;
     }
   }
+
+  for (const q of quakes) if (!failed.has(q.id)) seen[q.id] ??= entry(q, now);
+  for (const [id, v] of Object.entries(seen)) if (now.getTime() - seenAt(v) > KEEP_H * 3600e3) delete seen[id];
+  await env.SEEN.put('seen', JSON.stringify(seen));
   return { sent };
 }
 

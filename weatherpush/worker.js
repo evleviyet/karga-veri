@@ -108,8 +108,13 @@ export async function run(env, now) {
   }
   let sent = 0;
   for (const s of slotTopics(now)) {
-    await send(env, wake({ topic: s.topic }, s.what, 30));
-    sent++;
+    // Sabah uyandırması hata verse de yağmur kontrolü sürsün.
+    try {
+      await send(env, wake({ topic: s.topic }, s.what, 30));
+      sent++;
+    } catch (e) {
+      console.error(`uyandırma gönderilemedi: ${e}`);
+    }
   }
 
   const cells = cellsFor(now);

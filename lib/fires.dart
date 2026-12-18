@@ -86,19 +86,31 @@ Map<String, dynamic> firesFile(dynamic json, Registry reg, DateTime nowUtc,
   };
 }
 
-/// Okur, süzer ve yazar. Okunamazsa dosya yazılmaz (uygulama yangın yok sayar).
+/// Okur, süzer ve yazar. Okunamazsa 2 saatten taze son dosya, o da yoksa hiçbiri.
 Future<void> buildFires(Net net, Registry reg, Directory out, Directory cacheDir) async {
   final cache = JsonCache(cacheDir, 'fire-cells');
   try {
     final url = cache.data.isEmpty ? firesSeedUrl : firesUrl;
-    final f = firesFile(await net.getJson(url), reg, DateTime.now().toUtc(),
-        seenDays: cache.data);
+    final now = DateTime.now().toUtc();
+    final f = firesFile(await net.getJson(url), reg, now, seenDays: cache.data);
+    // Bir daha görünmeyen hücreler önbellekte sonsuza dek birikmesin.
+    final cutoff = now.subtract(const Duration(days: 30)).toIso8601String().substring(0, 10);
+    cache.data.removeWhere((_, v) => v is! List || v.isEmpty || '${v.last}'.compareTo(cutoff) < 0);
     cache.save();
+    final body = jsonEncode(f);
+    File('${cacheDir.path}/fires-last.json').writeAsStringSync(body);
     File('${out.path}/data/v2/fires.json')
       ..parent.createSync(recursive: true)
-      ..writeAsStringSync(jsonEncode(f));
+      ..writeAsStringSync(body);
   } catch (e) {
     stderr.writeln('Yangınlar okunamadı: $e');
+    // Tek okuma hatasında yangınlar bir tur kaybolmasın: 2 saatten taze son dosya yeniden yayımlanır.
+    final last = File('${cacheDir.path}/fires-last.json');
+    if (last.existsSync() && DateTime.now().difference(last.lastModifiedSync()) < const Duration(hours: 2)) {
+      File('${out.path}/data/v2/fires.json')
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync(last.readAsStringSync());
+    }
   } finally {
     net.close();
   }
