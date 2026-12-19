@@ -9,11 +9,12 @@
 //
 // Kullanıcı sayısı ne olursa olsun yük aynıdır: dakikada bir AFAD isteği,
 // deprem başına birkaç FCM isteği. Görülen depremler KV'de tutulur ve KV'ye
-// yalnızca yeni deprem çıkınca yazılır (ücretsiz plan: günde 1000 yazma).
+// yalnızca yeni deprem çıkınca yazılır (ücretsiz plan: günde 1000 yazma); ayrıca
+// zamanlayıcı sağlığı en çok 10 dakikada bir (GET /health).
 //
 // Güvenlik: Firebase servis hesabı anahtarı yalnızca Cloudflare'de şifreli
-// secret (FCM_SA) olarak durur; depoda ve uygulamada yoktur. Worker'ın HTTP
-// karşılığı yoktur, workers.dev adresi kapalıdır.
+// secret (FCM_SA) olarak durur; depoda ve uygulamada yoktur. HTTP'de yalnızca
+// GET /health vardır (zaman damgası, sır yok); workers.dev adresi kapalıdır.
 //
 // Ücretli plana geçince yalnızca LIMITS değişir.
 import { ILLER } from './iller.js';
@@ -102,7 +103,10 @@ async function latest(start, end) {
   }
 }
 
-/** Görüldü kaydı: [görülme, depremin zamanı, enlem, boylam] (eski kayıtlar yalnız görülme sayısı). */
+/**
+ * Görüldü kaydı: [görülme, depremin zamanı, enlem, boylam] ve gönderildiyse 5. öğe gönderilen
+ * büyüklük (eski kayıtlar yalnız görülme sayısı ya da büyüklüksüz dörtlü).
+ */
 const entry = (q, now) => [now.getTime(), Date.parse(q.time), q.lat, q.lon];
 const seenAt = (v) => (Array.isArray(v) ? v[0] : v);
 
@@ -112,6 +116,15 @@ export function sameAsSeen(q, seen) {
   return Object.values(seen).some(
     (v) => Array.isArray(v) && Math.abs(t - v[1]) <= SAME_S * 1e3 && km(q.lat, q.lon, v[2], v[3]) <= SAME_KM,
   );
+}
+
+/**
+ * AFAD büyüklüğü dakikalar sonra düzeltir (3.9 → 4.4): yeni büyüklük kayıttakinin geçmediği bir
+ * ayar basamağını geçtiyse deprem aynı kimlikle yeniden gönderilir (telefon eşiği yeni geçen
+ * kullanıcıya bildirir, önceden bildirdiğine tekrarlamaz). Büyüklüksüz kayıt yeniden gönderilmez.
+ */
+export function raised(v, mag) {
+  return Array.isArray(v) && Number.isFinite(v[4]) && TIERS.some(([m]) => v[4] < m && mag >= m);
 }
 
 export function parseAfad(list) {
@@ -133,7 +146,17 @@ const utc = (d) => d.toISOString().split('.')[0];
 
 export default {
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(run(env, new Date(controller.scheduledTime ?? Date.now())));
+    const now = new Date(controller.scheduledTime ?? Date.now());
+    ctx.waitUntil(track(env.SEEN, 'health', now, async () => {
+      const r = await run(env, now);
+      // Anahtarsız ya da FCM'nin reddettiği çalışma da sağlıksız: deprem sessizce kaybolur.
+      if (r.noSecret || r.failed) throw new Error(`gönderim yapılamadı: ${JSON.stringify(r)}`);
+      return r;
+    }));
+  },
+  async fetch(req, env) {
+    if (new URL(req.url).pathname !== '/health') return new Response('Not found', { status: 404 });
+    return health(env.SEEN, 'health');
   },
 };
 
@@ -165,8 +188,9 @@ export async function run(env, now) {
     console.log(`İlk çalışma; FCM denemesi HTTP ${check}`);
     return { sent: 0, first: true, check };
   }
+  // Başka kaynaktan gelen kopyanın büyüklük farkı düzeltme sayılmaz (kimlik farklı: telefonda ikinci bildirim olur).
   const fresh = quakes.filter(
-    (q) => !(q.id in seen) && !sameAsSeen(q, seen) && now.getTime() - Date.parse(q.time) <= FRESH_MIN * 60e3,
+    (q) => (q.id in seen ? raised(seen[q.id], q.mag) : !sameAsSeen(q, seen)) && now.getTime() - Date.parse(q.time) <= FRESH_MIN * 60e3,
   );
   // Yeni deprem yoksa KV'ye yazılmaz.
   if (fresh.length === 0) return { sent: 0 };
@@ -209,9 +233,54 @@ export async function run(env, now) {
   }
 
   for (const q of quakes) if (!failed.has(q.id)) seen[q.id] ??= entry(q, now);
+  // Büyüklük yalnız bu kimlikle gönderilen depreme yazılır: kopya ve eski kayıt düzeltmeyle gönderilmez.
+  for (const q of fresh) if (!failed.has(q.id)) seen[q.id][4] = q.mag;
   for (const [id, v] of Object.entries(seen)) if (now.getTime() - seenAt(v) > KEEP_H * 3600e3) delete seen[id];
   await env.SEEN.put('seen', JSON.stringify(seen));
-  return { sent };
+  return { sent, failed: failed.size };
+}
+
+// --- Zamanlayıcı sağlığı (GET /health) ---
+// Ücretsiz KV günde 1000 yazma: her dakika değil, başarıda en çok BEAT_MS'de bir ve hata
+// dizisinin yalnız ilk çalışmasında yazılır. Zamanlayıcı hiç çalışmasa da son başarı eskir.
+const BEAT_MS = 10 * 60e3;
+export const STALE_MS = 20 * 60e3;
+
+const readHealth = async (kv, key) => {
+  try {
+    return JSON.parse(await kv.get(key)) ?? {};
+  } catch {
+    return {};
+  }
+};
+
+/** Zamanlanmış işi çalıştırır ve sonucunu { ok: son başarı, fail: süren hata dizisinin başı } olarak kaydeder. */
+export async function track(kv, key, now, job) {
+  const h = await readHealth(kv, key);
+  const t = now.getTime();
+  let put = null;
+  try {
+    const r = await job();
+    if (h.fail || !(t - h.ok < BEAT_MS)) put = { ok: t, fail: 0 };
+    return r;
+  } catch (e) {
+    if (!h.fail) put = { ok: h.ok ?? 0, fail: t };
+    throw e;
+  } finally {
+    // Sağlık kaydı yazılamasa da asıl iş etkilenmesin.
+    if (put) await kv.put(key, JSON.stringify(put)).catch((e) => console.error(`sağlık yazılamadı: ${e}`));
+  }
+}
+
+/** Son başarı STALE_MS'den eskiyse 503 (hiç çalışmadıysa da). */
+export async function health(kv, key, now = new Date()) {
+  const h = await readHealth(kv, key);
+  const iso = (ms) => (ms ? new Date(ms).toISOString() : null);
+  const stale = !(now.getTime() - h.ok <= STALE_MS);
+  return Response.json(
+    { lastSuccess: iso(h.ok), failingSince: iso(h.fail), stale },
+    { status: stale ? 503 : 200, headers: { 'Cache-Control': 'no-store' } },
+  );
 }
 
 /** FCM HTTP v1 gönderimi; [validateOnly] kimseye göndermeden yalnızca dener. */

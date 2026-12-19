@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { run, topicsFor, conditions, reach } from './worker.js';
+import worker, { run, topicsFor, conditions, reach, raised, health, STALE_MS } from './worker.js';
 
 const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const SA = JSON.stringify({
@@ -19,7 +19,7 @@ function kv(initial) {
     put: async (k, v) => { writes++; store.set(k, v); },
     delete: async (k) => { writes++; store.delete(k); },
     get writes() { return writes; },
-    read: () => JSON.parse(store.get('seen')),
+    read: (k = 'seen') => JSON.parse(store.get(k)),
   };
 }
 
@@ -158,4 +158,111 @@ test('AFAD dönünce aynı deprem (başka kimlik, yakın zaman/yer) tekrar gönd
 test('AFAD ve EMSC ikisi de yoksa hata verir (sessizce "deprem yok" demez)', async () => {
   globalThis.fetch = async () => { throw new Error('ağ yok'); };
   await assert.rejects(run({ SEEN: kv({ 1: now.getTime() }), FCM_SA: SA }, now));
+});
+
+// AFAD büyüklüğü sonradan düzeltir (3.9 → 4.4): eşik geçilirse aynı kimlikle bir kez daha gider.
+const sentIds = (calls) => calls.filter((c) => c.url.includes('messages:send')).map((c) => JSON.parse(c.init.body).message.data);
+
+test('düzeltme: yalnız yeni bir ayar basamağı geçilince', () => {
+  const v = (mag) => [0, 0, 0, 0, mag];
+  assert.equal(raised(v(3.9), 4.4), true);
+  assert.equal(raised(v(4.9), 5.0), true, 'M5: tüm Türkiye');
+  assert.equal(raised(v(4.0), 4.3), false, 'basamak geçilmedi');
+  assert.equal(raised(v(4.4), 3.9), false, 'aşağı düzeltme');
+  assert.equal(raised([0, 0, 0, 0], 6), false, 'büyüklüksüz eski kayıt');
+  assert.equal(raised(12345, 6), false, 'yalnız görülme sayılı eski kayıt');
+});
+
+test('büyüklüğü yukarı düzeltilen deprem bir kez daha gönderilir, küçük düzeltme gönderilmez', async () => {
+  const at = (m) => new Date(now.getTime() + m * 60e3);
+  const SEEN = kv({ 1: now.getTime() });
+  let calls = stub([afad('7', 3.9, 39.78, 30.52, '2026-11-03T11:58:00')]);
+  await run({ SEEN, FCM_SA: SA }, now);
+  assert.ok(sentIds(calls).every((d) => d.mag === '3.9'));
+  assert.equal(SEEN.read()['7'][4], 3.9);
+
+  calls = stub([afad('7', 4.4, 39.78, 30.52, '2026-11-03T11:58:00')]);
+  const r = await run({ SEEN, FCM_SA: SA }, at(3));
+  assert.ok(r.sent >= 1);
+  const d = sentIds(calls);
+  assert.ok(d.length >= 1 && d.every((x) => x.id === '7' && x.mag === '4.4'));
+  assert.equal(SEEN.read()['7'][4], 4.4);
+
+  // aynı büyüklük yeniden: gönderilmez, KV'ye yazılmaz; 4.4 → 4.3 → 4.4 de gönderilmez
+  for (const [mag, m] of [[4.4, 4], [4.3, 5], [4.4, 6]]) {
+    const w = SEEN.writes;
+    calls = stub([afad('7', mag, 39.78, 30.52, '2026-11-03T11:58:00')]);
+    assert.equal((await run({ SEEN, FCM_SA: SA }, at(m))).sent, 0);
+    assert.equal(SEEN.writes, w);
+  }
+});
+
+test('düzeltme gönderimi başarısızsa sonraki turda yeniden denenir', async () => {
+  const SEEN = kv({ 7: [now.getTime(), Date.parse('2026-11-03T11:58:00Z'), 39.78, 30.52, 3.9] });
+  stub([afad('7', 4.4, 39.78, 30.52, '2026-11-03T11:58:00')]);
+  const ok = globalThis.fetch;
+  globalThis.fetch = async (url, init) => (String(url).includes('messages:send') ? new Response('{}', { status: 500 }) : ok(url, init));
+  assert.ok((await run({ SEEN, FCM_SA: SA }, now)).failed >= 1);
+  assert.equal(SEEN.read()['7'][4], 3.9);
+  const calls = stub([afad('7', 4.4, 39.78, 30.52, '2026-11-03T11:58:00')]);
+  await run({ SEEN, FCM_SA: SA }, new Date(now.getTime() + 60e3));
+  assert.ok(sentIds(calls).some((d) => d.id === '7' && d.mag === '4.4'));
+  assert.equal(SEEN.read()['7'][4], 4.4);
+});
+
+test('eski KV biçimi (büyüklüksüz) okunur, düzeltme gönderilmez', async () => {
+  const SEEN = kv({ 1: now.getTime(), 7: [now.getTime(), Date.parse('2026-11-03T11:58:00Z'), 39.78, 30.52] });
+  const calls = stub([afad('7', 5.2, 39.78, 30.52, '2026-11-03T11:58:00')]);
+  assert.equal((await run({ SEEN, FCM_SA: SA }, now)).sent, 0);
+  assert.equal(sentIds(calls).length, 0);
+  assert.equal(SEEN.writes, 0);
+});
+
+// Zamanlayıcı sağlığı: GET /health; kullanıcıya bildirim gitmez.
+async function tick(env, t) {
+  let p;
+  await worker.scheduled({ scheduledTime: t }, env, { waitUntil: (x) => { p = x; } });
+  return p.then(() => true, () => false);
+}
+
+test('sağlık: başarı en çok 10 dakikada bir yazılır, hata dizisi bir kez; eskiyince 503', async () => {
+  stub([]);
+  const SEEN = kv({ 1: now.getTime() });
+  const env = { SEEN, FCM_SA: SA };
+  const t0 = Date.now();
+  assert.equal(await tick(env, t0), true);
+  assert.equal(SEEN.writes, 1);
+  assert.equal(await tick(env, t0 + 60e3), true);
+  assert.equal(SEEN.writes, 1, 'her dakika yazılmaz');
+
+  const res = await worker.fetch(new Request('https://x/health'), env);
+  assert.equal(res.status, 200);
+  const j = await res.json();
+  assert.equal(j.lastSuccess, new Date(t0).toISOString());
+  assert.equal(j.failingSince, null);
+  assert.equal((await worker.fetch(new Request('https://x/'), env)).status, 404);
+
+  globalThis.fetch = async () => { throw new Error('ağ yok'); };
+  assert.equal(await tick(env, t0 + 2 * 60e3), false);
+  assert.equal(await tick(env, t0 + 3 * 60e3), false);
+  assert.equal(SEEN.writes, 2, 'hata dizisinde yalnız ilk hata yazılır');
+  assert.deepEqual(SEEN.read('health'), { ok: t0, fail: t0 + 2 * 60e3 });
+
+  const late = await health(SEEN, 'health', new Date(t0 + STALE_MS + 1));
+  assert.equal(late.status, 503);
+  assert.equal((await late.json()).stale, true);
+
+  stub([]);
+  assert.equal(await tick(env, t0 + 4 * 60e3), true);
+  assert.deepEqual(SEEN.read('health'), { ok: t0 + 4 * 60e3, fail: 0 });
+});
+
+test('sağlık: hiç çalışmadıysa 503; FCM reddi de hata sayılır', async () => {
+  const SEEN = kv({ 1: now.getTime() });
+  assert.equal((await health(SEEN, 'health')).status, 503);
+  stub([afad('8', 4.2, 39.78, 30.52, new Date(Date.now() - 60e3).toISOString().slice(0, 19))]);
+  const ok = globalThis.fetch;
+  globalThis.fetch = async (url, init) => (String(url).includes('messages:send') ? new Response('{}', { status: 401 }) : ok(url, init));
+  assert.equal(await tick({ SEEN, FCM_SA: SA }, Date.now()), false);
+  assert.ok(SEEN.read('health').fail > 0);
 });
