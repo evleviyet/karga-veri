@@ -12,13 +12,13 @@
 //  2. Sıradaki LIMITS.cellsPerRun karenin MET Norway tahminine bakılır; 45
 //     dakika içinde yağış başlayacaksa o kareye "uyan" mesajı. 632 kare ~26
 //     dakikada bir taranır (MET tahmini 30 dakikada bir yeniliyor).
-// Durum tutulmaz (KV yok): yağış başlamadan önceki 45 dakikaya düşen her
-// taramada (bir ya da iki kez) gönderilir.
+// Yağış durumu tutulmaz: yağış başlamadan önceki 45 dakikaya düşen her taramada
+// (bir ya da iki kez) gönderilir. KV'de yalnız zamanlayıcı sağlığı durur (GET /health).
 //
 // Yük kullanıcı sayısından bağımsızdır. Ücretsiz plan: çalışma başına 50 dış
 // istek ve 10 ms işlemci (25 MET cevabı ~3,3 ms ölçüldü, 19.11).
 import { CELLS } from './cells.js';
-import { send } from '../quakepush/worker.js';
+import { send, track, health } from '../quakepush/worker.js';
 
 export const LIMITS = {
   cellsPerRun: 25, // 25 MET + 1 jeton + 1 sabah + en çok 5 yağış gönderimi < 50
@@ -97,7 +97,16 @@ const wake = (target, what, ttlMin) => ({
 
 export default {
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(run(env, new Date(controller.scheduledTime ?? Date.now())));
+    const now = new Date(controller.scheduledTime ?? Date.now());
+    ctx.waitUntil(track(env.HEALTH, 'health-weather', now, async () => {
+      const r = await run(env, now);
+      if (r.noSecret || r.failed === cellsFor(now).length) throw new Error(`uyandırma çalışmadı: ${JSON.stringify(r)}`);
+      return r;
+    }));
+  },
+  async fetch(req, env) {
+    if (new URL(req.url).pathname !== '/health') return new Response('Not found', { status: 404 });
+    return health(env.HEALTH, 'health-weather');
   },
 };
 

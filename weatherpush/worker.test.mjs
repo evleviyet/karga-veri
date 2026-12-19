@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { run, slotTopics, cellsFor, rainStart, dueNow, RUNS_PER_TURN, LIMITS } from './worker.js';
+import worker, { run, slotTopics, cellsFor, rainStart, dueNow, RUNS_PER_TURN, LIMITS } from './worker.js';
 import { cellOf } from './grid.js';
 import { CELLS } from './cells.js';
 
@@ -128,4 +128,32 @@ test('akşam ve gece uyandırması NORMAL öncelik (sessiz biten HIGH ceza getir
 test('anahtar yoksa hiçbir şey gönderilmez', async () => {
   globalThis.fetch = async () => assert.fail('istek atılmamalı');
   assert.deepEqual(await run({}, new Date()), { sent: 0, noSecret: true });
+});
+
+// Zamanlayıcı sağlığı (GET /health): MET tümüyle okunamazsa çalışma hatalı sayılır.
+test('sağlık: başarılı tur kaydedilir, MET tümüyle düşerse hata; /health', async () => {
+  const store = new Map();
+  let writes = 0;
+  const HEALTH = { get: async (k) => store.get(k) ?? null, put: async (k, v) => { writes++; store.set(k, v); } };
+  const env = { FCM_SA: SA, HEALTH };
+  const tick = async (t) => {
+    let p;
+    await worker.scheduled({ scheduledTime: t }, env, { waitUntil: (x) => { p = x; } });
+    return p.then(() => true, () => false);
+  };
+  let metUp = true;
+  globalThis.fetch = async (url) => {
+    url = String(url);
+    if (url.startsWith('https://oauth2')) return new Response(JSON.stringify({ access_token: 't', expires_in: 3600 }));
+    if (url.startsWith('https://fcm')) return new Response('{}');
+    if (!metUp) throw new Error('MET yok');
+    return new Response(JSON.stringify(met(new Date(), [0, 0, 0])));
+  };
+  const t0 = Date.now();
+  assert.equal(await tick(t0), true);
+  assert.equal((await worker.fetch(new Request('https://x/health'), env)).status, 200);
+  metUp = false;
+  assert.equal(await tick(t0 + 60e3), false);
+  assert.equal(JSON.parse(store.get('health-weather')).fail, t0 + 60e3);
+  assert.equal(writes, 2);
 });
