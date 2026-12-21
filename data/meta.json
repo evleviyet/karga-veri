@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T12:19:47.861472Z",
+  "generatedAt": "2026-12-21T12:49:46.891764Z",
   "sources": {
     "ankara-aski": {
       "status": "degraded",
@@ -11,8 +11,8 @@
       "count": 0
     },
     "ankara-valilik": {
-      "status": "degraded",
-      "error": "HandshakeException: Handshake error in client (OS Error: "
+      "status": "ok",
+      "count": 1
     }
   }
 }
