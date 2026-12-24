@@ -1,5 +1,15 @@
 {
   "schema": 1,
   "source": "ankara-abb",
-  "notices": []
+  "notices": [
+    {
+      "kind": "general",
+      "source": "Ankara Büyükşehir Belediyesi",
+      "title": "KADIN GİRİŞİMCİLİK MERKEZİ AÇILIYOR",
+      "detail": "https://www.ankara.bel.tr/duyurular/kadin-girisimcilik-merkezi-aciliyor-1455",
+      "district": null,
+      "start": "2026-12-24T00:00:00.000",
+      "end": null
+    }
+  ]
 }
